@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Mis 15 · Valentina</title>
+    <meta name="theme-color" content="#b7bbc6">
+    <meta name="description" content="Te invito a celebrar mis 15: sábado 9 de enero de 2027, 21:30 hs.">
+    <meta property="og:title" content="Mis 15 · Valentina">
+    <meta property="og:description" content="Te invito a celebrar mis 15: sábado 9 de enero de 2027, 21:30 hs.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" sizes="150x150" href="assets/img/favicon.svg">
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/AlexBrushLocal.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/valentina.css">
+    <link rel="stylesheet" href="assets/css/invitacion.css">
+</head>
+
+<body><svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"></path><path d="M14 7v10"></path></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4.1A8 8 0 1 1 8.3 19z"></path><path d="M9.2 8.8c.2 2.6 2.4 4.8 5 5l1.2-1.3-2-1-.9.8a4 4 0 0 1-1.8-1.8l.8-.9-1-2z"></path></symbol>
+      <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 8.5V10L3.2 16.2a1.2 1.2 0 0 0 .7 2.2h16.2a1.2 1.2 0 0 0 .7-2.2L12 10"></path><path d="M12 8.5a2.2 2.2 0 1 0-2.2-2.2"></path></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="17.5" cy="16" r="2.5"></circle></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"></path></symbol>
+    
+  </svg>
+    <div class="inv-fondo" aria-hidden="true"></div>
+    <div id="estrellas" class="inv-estrellas" aria-hidden="true"></div>
+    <main class="inv-main">
+        <header class="inv-hero">
+            <div class="inv-techo" aria-hidden="true"><!-- Lluvia de brillos plateados: de arriba hacia abajo, fondo transparente -->
+<div class="brillos-lluvia" aria-hidden="true"></div>
+
+<style>
+  .brillos-lluvia {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .brillo {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #e6e8ed 45%, rgba(255,255,255,0) 70%);
+    box-shadow: 0 0 6px rgba(255,255,255,.9);
+    opacity: 0;
+    animation-name: brillo-caer, brillo-titilar;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+
+  @keyframes brillo-caer {
+    from { transform: translateY(0); }
+    to   { transform: translateY(var(--caida, 420px)); }
+  }
+
+  @keyframes brillo-titilar {
+    0%, 100% { opacity: 0; }
+    50%      { opacity: var(--op, .9); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brillo { animation: none; opacity: .5; }
+  }
+</style>
+
+<script>
+  (function () {
+    var cont = document.querySelector(".brillos-lluvia");
+    if (!cont) return;
+    var cantidad = window.innerWidth < 600 ? 40 : 70;
+
+    for (var i = 0; i < cantidad; i++) {
+      var b = document.createElement("span");
+      var t = 2 + Math.random() * 6;                 // tamaño
+      b.className = "brillo";
+      b.style.cssText =
+        "left:" + (Math.random() * 100) + "%;" +
+        "width:" + t + "px;height:" + t + "px;" +
+        "--caida:" + (250 + Math.random() * 300) + "px;" +
+        "--op:" + (0.5 + Math.random() * 0.5) + ";" +
+        "animation-duration:" + (4 + Math.random() * 6) + "s," + (0.8 + Math.random() * 2) + "s;" +
+        "animation-delay:" + (-Math.random() * 10) + "s," + (-Math.random() * 3) + "s;";
+      cont.appendChild(b);
+    }
+  })();
+</script><!-- Banner plateado en movimiento: "Mis XV · Valentina" -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+
+<!-- Banner plateado en movimiento: "Mis XV · Valentina" -->
+<div class="banner-xv" role="region" aria-label="Mis XV Valentina">
+  <div class="banner-pista">
+    <span class="banner-item">Mis XV <i>✦</i> Valentina <i>✦</i></span>
+    <span class="banner-item" aria-hidden="true">Mis XV <i>✦</i> Valentina <i>✦</i></span>
+    <span class="banner-item" aria-hidden="true">Mis XV <i>✦</i> Valentina <i>✦</i></span>
+    <span class="banner-item" aria-hidden="true">Mis XV <i>✦</i> Valentina <i>✦</i></span>
+  </div>
+</div>
+
+<style>
+  .banner-xv {
+    overflow: hidden;
+    padding: 0.4rem 0;
+    background: linear-gradient(90deg, #e3e6ec, #f7f8fa, #e3e6ec);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(0,0,0,.05);
+  }
+
+  .banner-pista {
+    display: flex;
+    width: max-content;
+    animation: banner-correr 22s linear infinite;
+  }
+
+  .banner-item {
+    flex-shrink: 0;
+    padding-right: 0.9rem;
+    font-family: "Alex Brush", cursive;
+    font-size: clamp(1.4rem, 4.5vw, 2rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    background: linear-gradient(110deg, #9aa0ac 0%, #9aa0ac 35%, #ffffff 50%, #9aa0ac 65%, #9aa0ac 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(20,22,30,.18));
+    animation: banner-brillo 4s ease-in-out infinite;
+  }
+
+  .banner-item i {
+    font-style: normal;
+    font-size: .3em;
+    vertical-align: middle;
+    -webkit-text-fill-color: #c9cdd6;
+  }
+
+  @keyframes banner-correr {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes banner-brillo {
+    0%   { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .banner-pista, .banner-item { animation: none; }
+  }
+</style></div>
+            <div class="inv-hero-texto" style="margin: 14px 0px 0px;">
+                <p class="inv-kicker">Mis 15</p>
+                <h1 class="inv-nombre inv-script" style="font-size: 97px;">Valentina</h1>
+                <p id="hero-fecha" class="inv-fecha-hero" style="font-size: 13px;">Sábado 9 de enero de 2027</p>
+            </div><a class="inv-hint" href="#fecha" aria-label="Deslizar hacia abajo" style="margin: 112px 0px 0px;"><span>Deslizá</span><svg class="inv-ico" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+        </header>
+        <section id="fecha" class="inv-sec inv-sec--grande" aria-label="Fecha, horario, calendario y cuenta regresiva">
+            <section></section>
+            <div class="inv-contenedor">
+                <div class="inv-escenario inv-rev" style="background: var(--ink);">
+                    <h2 class="inv-titulo inv-titulo--claro inv-script"></h2>
+                    <h2 class="inv-eyebrow">Fecha y horario</h2>
+                    <div class="row align-items-center g-4">
+                        <div class="col-12 col-md-6">
+                            <div class="inv-fecha">
+                                <p id="f-sem" class="inv-dia-sem inv-script">Sábado</p>
+                                <p id="f-dia" class="inv-dia-num" style="font-weight: bold;">9</p>
+                                <p id="f-mes" class="inv-mes">enero de 2027</p>
+                                <p class="inv-hora"><svg class="inv-ico" aria-hidden="true"><use href="#i-clock"></use></svg><span><span id="f-hora">21:30</span> hs</span></p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="inv-calwrap">
+                                <h3 id="cal-titulo" class="inv-cal-mes">Enero 2027</h3>
+                                <div id="calendario" class="inv-cal" role="grid" aria-labelledby="cal-titulo"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="inv-eyebrow inv-eyebrow--claro inv-cuenta-tit">Faltan</p>
+                    <div class="inv-cuenta" role="timer" aria-live="off">
+                        <div class="inv-cuenta-item"><span id="cd-d" class="inv-cuenta-num">00</span><span class="inv-cuenta-lab">Días</span></div>
+                        <div class="inv-cuenta-item"><span id="cd-h" class="inv-cuenta-num">00</span><span class="inv-cuenta-lab">Horas</span></div>
+                        <div class="inv-cuenta-item"><span id="cd-m" class="inv-cuenta-num">00</span><span class="inv-cuenta-lab">Min</span></div>
+                        <div class="inv-cuenta-item"><span id="cd-s" class="inv-cuenta-num">00</span><span class="inv-cuenta-lab">Seg</span></div>
+                    </div>
+                    <p id="cd-fin" class="inv-cuenta-fin" hidden="">¡Llegó el gran día!</p>
+                </div>
+            </div>
+        </section>
+        <div class="inv-divisor" aria-hidden="true"><span class="inv-mini"></span></div>
+        <section id="lugar" class="inv-sec" aria-label="Ubicación y valor de la tarjeta">
+            <div class="inv-contenedor">
+                <div class="row align-items-stretch g-3 g-md-4">
+                    <div class="col-12 col-lg-7">
+                        <article class="inv-card inv-card--grande inv-rev" style="background: var(--bs-light);"><span class="inv-badge"><svg class="inv-ico" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+                            <h2 class="inv-eyebrow">Ubicación</h2>
+                            <p class="inv-valor">Centro Empleados<br>de Comercio</p><a id="btn-mapa" class="inv-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Empleados+de+Comercio+Laboulaye"><svg class="inv-ico" aria-hidden="true"><use href="#i-pin"></use></svg> Cómo llegar </a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <div class="inv-divisor" aria-hidden="true"><span class="inv-mini"></span></div>
+            <div class="col">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<div class="cv-tarjeta">
+  <p class="cv-eyebrow">Valor de la tarjeta</p>
+  <div class="cv-fila">
+    <span class="cv-etiqueta">Mayores</span>
+    <span class="cv-valor">$70 mil</span>
+  </div>
+  <div class="cv-fila">
+    <span class="cv-etiqueta">Menores</span>
+    <span class="cv-valor">$30 mil</span>
+  </div>
+</div>
+
+<style>
+  .cv-tarjeta {
+    position: relative;
+    width: 100%;
+    max-width: min(420px, 92vw);
+    margin: 0 auto;
+    padding: clamp(1.2rem, 4vw, 1.8rem) clamp(1.2rem, 5vw, 2rem);
+    box-sizing: border-box;
+    border-radius: clamp(14px, 3vw, 20px);
+    border: 1px solid #c9cdd6;
+    background: linear-gradient(180deg, #ffffff, #f2f3f7);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12), inset 0 1px 0 #ffffff;
+    font-family: "Montserrat", system-ui, sans-serif;
+    color: #2a2a2e;
+    text-align: center;
+    overflow: hidden;
+  }
+  /* Acento plateado superior */
+  .cv-tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #9aa0ac, #ffffff, #9aa0ac, transparent);
+  }
+  .cv-eyebrow {
+    margin: 0 0 clamp(0.8rem, 3vw, 1.1rem);
+    font-size: clamp(0.6rem, 2vw, 0.72rem);
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #6b7180;
+  }
+  .cv-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    padding: clamp(0.6rem, 2.5vw, 0.85rem) 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .cv-fila:first-of-type {
+    border-top: none;
+  }
+  .cv-etiqueta {
+    font-size: clamp(0.66rem, 2.2vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5f6674;
+  }
+  .cv-valor {
+    font-size: clamp(1.3rem, 5.5vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1f1f23;
+    white-space: nowrap;
+  }
+  @media (max-width: 360px) {
+    .cv-fila {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style></div>
+                    </div>
+                </div>
+            </div>
+            <section></section>
+        </section>
+        <div class="inv-divisor" aria-hidden="true"><span class="inv-mini"></span></div>
+        <section id="confirmar" class="inv-sec" aria-label="Confirmar asistencia">
+            <div class="inv-contenedor">
+                <div class="inv-spot inv-rev">
+                    <article class="inv-spot-in" style="background: var(--bs-light);"><span class="inv-badge inv-badge--grande"><svg class="inv-ico" aria-hidden="true"><use href="#i-chat"></use></svg></span>
+                        <h2 class="inv-titulo inv-script inv-titulo--spot">Confirmá tu asistencia</h2><a id="btn-confirmar" class="inv-btn inv-btn--grande" target="_blank" rel="noopener" href="https://wa.me/5493385597245?text=Hola!%20Quiero%20confirmar%20mi%20asistencia%20a%20los%2015%20de%20Valentina%20%F0%9F%8E%89.%20Mi%20nombre%20es%3A%20"><svg class="inv-ico" aria-hidden="true"><use href="#i-chat"></use></svg> Confirmar por WhatsApp </a>
+                        <div style="margin: 10px;"><div id="contador-confirmacion" class="cc-texto" aria-live="polite"></div>
+
+<style>
+  .cc-texto {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #5a5f6b;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .cc-texto .fecha {
+    color: #2b2b2b;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  (function () {
+    // Fecha límite: mes 11 = diciembre (cuenta desde 0).
+    // Para cambiarla, editá esta línea.
+    const FECHA_LIMITE = new Date(2026, 11, 28);
+
+    const el = document.getElementById("contador-confirmacion");
+    const formatoFecha = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long" });
+
+    // Diferencia en días calendario entre dos fechas (ignora la hora)
+    function diasEntre(desde, hasta) {
+      const a = Date.UTC(desde.getFullYear(), desde.getMonth(), desde.getDate());
+      const b = Date.UTC(hasta.getFullYear(), hasta.getMonth(), hasta.getDate());
+      return Math.round((b - a) / 86400000);
+    }
+
+    function actualizar() {
+      const dias = diasEntre(new Date(), FECHA_LIMITE);
+      const fecha = `<span class="fecha">${formatoFecha.format(FECHA_LIMITE)}</span>`;
+      let texto;
+
+      if (dias > 1) {
+        texto = `Quedan ${dias} días. Confirmá hasta el ${fecha}`;
+      } else if (dias === 1) {
+        texto = `Queda 1 día. Confirmá hasta el ${fecha}`;
+      } else if (dias === 0) {
+        texto = `Hoy es el último día para confirmar`;
+      } else {
+        texto = `El plazo para confirmar venció el ${fecha}`;
+      }
+
+      el.innerHTML = texto;
+    }
+
+    actualizar();
+    setInterval(actualizar, 60 * 1000);
+  })();
+</script></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <div class="inv-divisor inv-divisor--chico" aria-hidden="true"><span class="inv-mini"></span></div>
+        <section id="extras" class="inv-sec inv-sec--chica" aria-label="Dress code y música">
+            <div class="inv-contenedor">
+                <div class="row align-items-stretch g-3">
+                    <div class="col-12 col-md-5">
+                        <article class="inv-card inv-card--chica inv-rev" style="background: var(--bs-light);"><span class="inv-badge"><svg class="inv-ico" aria-hidden="true"><use href="#i-hanger"></use></svg></span>
+                            <h2 class="inv-eyebrow">Dress code</h2>
+                            <p class="inv-dress inv-script">Elegante sport</p>
+                        </article>
+                    </div>
+                    <div class="col-12 col-md-7">
+                        <article class="inv-card inv-card--chica inv-rev" style="--d: .12s;background: var(--bs-light);"><span class="inv-badge"><svg class="inv-ico" aria-hidden="true"><use href="#i-note"></use></svg></span>
+                            <h2 class="inv-eyebrow">Música</h2>
+                            <p class="inv-texto">¿Qué canción no puede faltar en mi fiesta? ¡Recomendámela!</p>
+                            <form id="form-cancion" class="inv-form" novalidate=""><label class="inv-sr" for="cancion">Canción y artista</label><input type="text" autocomplete="off" class="inv-input" id="cancion" maxlength="120" name="cancion" placeholder="Canción y artista">
+                                <p id="cancion-error" class="inv-error" role="alert"></p><button class="inv-btn" type="submit"><svg class="inv-ico" aria-hidden="true"><use href="#i-note"></use></svg> Recomendar canción </button>
+                            </form>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="inv-final">
+            <div class="inv-techo inv-techo--final" aria-hidden="true">
+                <div class="inv-colg inv-colg--f1">
+                    <div class="inv-hilo"></div>
+                    <div class="inv-casquete"></div><canvas class="inv-bola" data-bola="" data-vel="0.45" width="520" height="520"></canvas>
+                </div>
+                <div class="inv-colg inv-colg--f2"></div>
+                <div class="inv-colg inv-colg--f3"></div>
+            </div>
+            <div class="inv-contenedor inv-final-cuerpo">
+                <p class="inv-final-nombre inv-script">Valentina</p>
+                <p class="inv-final-msg inv-rev">Los esperamos para celebrar juntos<br>este día tan especial</p>
+                <p id="final-fecha" class="inv-final-fecha">9 · 01 · 2027</p>
+                <p class="inv-credito"></p>
+            </div><!-- Crédito · Diseñado por Anita Godoy -->
+<style>
+  .credito-anita { display:block; text-align:center; padding:14px 12px; font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; letter-spacing:.12em; color:inherit; opacity:.7; text-decoration:none; transition:opacity .2s; }
+  .credito-anita b { font-weight:700; }
+  .credito-anita:hover, .credito-anita:focus-visible { opacity:1; }
+  .credito-anita:hover b { text-decoration:underline; text-underline-offset:3px; }
+</style>
+<a class="credito-anita" href="https://wa.me/5493583450353?text=%C2%A1Hola%20Anita%21%20Vi%20la%20invitaci%C3%B3n%20digital%20de%20los%2015%20de%20Valentina%20y%20me%20encant%C3%B3%20%E2%9C%A8%20Quiero%20consultar%20por%20una%20invitaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener noreferrer">
+  Diseñado por <b>Anita Godoy</b>
+</a>
+        </footer>
+    </main>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/valentina.js"></script>
+    <script src="assets/js/invitacion.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+/* ===== Valentina · pantalla de entrada (bola de espejos) =====
+   Todo está "encapsulado" con el prefijo .vi para no chocar con Bootstrap
+   ni con los estilos de tu página. Funciona como una capa a pantalla completa. */
+
+/* Tipografía Alex Brush (archivo AlexBrush-Regular.ttf en la misma carpeta) */
+
+.vi, .vi *, .vi *::before, .vi *::after {
+  box-sizing: border-box;
+}
+
+.vi {
+  --vi-alto: 100vh;
+  --vi-titulo: #2b2d36;
+  --vi-sub: #3d404b;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  width: 100%;
+  height: var(--vi-alto);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  margin: 0;
+  color: var(--vi-titulo);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(ellipse at 50% 28%, #f4f5f8 0%, rgba(244, 245, 248, 0) 55%), linear-gradient(160deg, #e6e8ed 0%, #b9bdc7 38%, #dfe1e7 62%, #9a9fab 100%);
+}
+
+/* Tamaños que se adaptan al ancho y al alto de cualquier pantalla */
+
+.vi {
+  --vi-bola: clamp(140px, min(70vw, calc(var(--vi-alto) * .42)), 420px);
+  --vi-hilo: clamp(30px, calc(var(--vi-alto) * .11), 150px);
+}
+
+/* Reflejos de luz */
+
+.vi-luces {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vi-luz {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.3) 40%, transparent 70%);
+  animation: vi-flotar var(--dur) ease-in-out infinite alternate, vi-titilar var(--tit) ease-in-out infinite;
+}
+
+@keyframes vi-flotar {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(1.4);
+  }
+}
+
+@keyframes vi-titilar {
+  0%, 100% {
+    opacity: .1;
+  }
+  50% {
+    opacity: .8;
+  }
+}
+
+/* Bola colgante */
+
+.vi-colgante {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: vi-balanceo 4.5s ease-in-out infinite;
+}
+
+@keyframes vi-balanceo {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.vi-hilo {
+  width: 2px;
+  height: var(--vi-hilo);
+  background: linear-gradient(180deg, #6c717d, #2e3038);
+  transition: opacity .4s;
+}
+
+.vi-casquete {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 14px;
+  margin-top: -2px;
+  background: linear-gradient(90deg, #4a4d57, #f2f3f6, #4a4d57);
+  border-radius: 6px 6px 3px 3px;
+  transition: opacity .4s;
+}
+
+.vi-boton {
+  display: block;
+  margin: -6px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vi-boton:focus-visible {
+  outline: 3px solid var(--vi-titulo);
+  outline-offset: 6px;
+}
+
+.vi-zoom {
+  width: var(--vi-bola);
+  height: var(--vi-bola);
+  filter: drop-shadow(0 18px 22px rgba(30, 32, 40, .35));
+}
+
+.vi-zoom canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Al tocar: nos "metemos" en la bola */
+
+.vi-zoom.vi-entrando {
+  transition: transform 1.5s cubic-bezier(.7, 0, .9, .5);
+  transform: scale(9);
+}
+
+.vi-saliendo .vi-hilo, .vi-saliendo .vi-casquete, .vi-saliendo .vi-texto {
+  opacity: 0;
+}
+
+.vi-saliendo .vi-colgante {
+  animation-play-state: paused;
+}
+
+/* Textos */
+
+.vi-texto {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 0 16px calc(var(--vi-alto) * .05);
+  max-width: 100%;
+  transition: opacity .4s;
+}
+
+.vi-titulo {
+  margin: 0 0 .1em;
+  padding: .05em .1em;
+  font-family: "AlexBrushLocal", "Alex Brush", "Great Vibes", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(2.75rem, min(16vw, calc(var(--vi-alto) * .12)), 7rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vi-titulo);
+  text-shadow: 0 2px 0 rgba(255,255,255,.7), 0 6px 18px rgba(255,255,255,.6);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.vi-lista .vi-titulo {
+  opacity: 1;
+}
+
+.vi-ayuda {
+  margin: 0;
+  padding: 0 0 0 .22em;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(.8rem, 2.4vw, 1.2rem);
+  letter-spacing: .22em;
+  line-height: 1.4;
+  color: var(--vi-sub);
+  animation: vi-parpadeo 1.8s ease-in-out infinite;
+}
+
+@keyframes vi-parpadeo {
+  50% {
+    opacity: .4;
+  }
+}
+
+/* Flash blanco final */
+
+.vi-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s;
+}
+
+.vi-flash.vi-ver {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vi-colgante, .vi-luz, .vi-ayuda {
+    animation: none;
+  }
+}
+
